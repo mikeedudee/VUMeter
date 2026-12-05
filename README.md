@@ -2,7 +2,16 @@
 
 <img width="880" height="362" alt="VUMeter" src="https://github.com/user-attachments/assets/53f3e175-b06f-4169-8783-f6d048aeaf0b" />
 
-A native Rust and Win32 stereo VU, PPM, and LUFS audio meter engineered for ultra-low system overhead. Built without external frameworks, webviews, or runtime DLLs, it runs as a single portable Windows executable consuming **less than 2.6 MB RAM** (at Small meter size) and **~0.3–0.5% active CPU** (**0.0% idle**). All UI procedurally generated, no textures or images used.
+A native Rust and Win32 stereo VU, PPM, and LUFS audio meter engineered for ultra-low system overhead. Built without external frameworks, webviews, or runtime DLLs, it runs as a single portable Windows executable consuming **less than 2.6 MB RAM** (at Small meter size) and **~0.3–0.5% active CPU** (**0.0% idle**).
+
+## Inspiration & Design Goal
+
+This project is inspired by the classic Windows **VUMeter** created by **James Chapman**. That original utility proved how indispensable a clean, always-available analog desktop meter can be. My `VUMeter` builds on that foundation from scratch in native Rust—expanding flexibility, metering depth, and modern DSP accuracy while holding memory and CPU consumption as low as possible.
+
+It is engineered to serve two workflows equally well:
+
+- **Studio Monitoring & Audio Professionals:** Switchable analog and broadcast scales (`VU`, `Extended Studio`, `DIN 45406`), ITU-R BS.1770 K-weighted LUFS, 4x oversampling True Peak (`dBTP`), Mid/Side routing, Phase Correlation, pre-detector Input Trim, and isolated multi-instance profiles for simultaneous bus monitoring.
+- **Everyday Desktop Listeners & Creators:** A quiet, unobtrusive desk meter that tracks Windows playback or microphone levels in real time—helping daily users spot hidden distortion, inter-sample overshoots, Windows `CAudioLimiter` engagement, and digital clipping before damaged audio reaches their DAC, headphones, or speakers.
 
 ## Performance & Architecture
 
@@ -63,3 +72,13 @@ Run multiple independent meters simultaneously (for example, Master Output along
 
 # Isolated master bus instance (uses vumeter_master.ini)
 .\vumeter_rs.exe --profile master
+```
+
+You can also launch `master`, `mic`, `aux1`, and `aux2` directly from Settings → **Desktop & Tray → Multi-Instance Profiles**. Each profile enforces its own single-instance kernel mutex (`Local\VUMeterRS_<profile>`), waking the running window instead of opening duplicates.
+
+
+## Download & Usage
+1. Download the latest standalone VUMeter.exe from the [[VUMeter](https://github.com/mikeedudee/VUMeter/releases/tag/v1.0.0)] page.
+2. Place it in any dedicated folder (recommended so vumeter.ini stays tidy beside it) and double-click to run.
+
+**Note on Windows SmartScreen**: Because `VUMeter.exe` is an unsigned independent open-source binary, Windows SmartScreen may display an "Unknown publisher" notice on first launch. Click More info → Run anyway, verify the SHA-256 hash listed on the Releases page.
