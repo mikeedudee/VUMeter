@@ -6,7 +6,7 @@ A native Rust and Win32 stereo VU, PPM, and LUFS audio meter engineered for ultr
 
 ## Inspiration & Design Goal
 
-This project is inspired by the classic Windows **VUMeter** created by **James Chapman**. That original utility proved how indispensable a clean, always-available analog desktop meter can be. My `VUMeter` builds on that foundation from scratch in native Rust—expanding flexibility, metering depth, and modern DSP accuracy while holding memory and CPU consumption as low as possible.
+This project is inspired by the classic Windows **VUMeter** created by **James Chapman**. That original utility proved how indispensable a clean, always-available analog desktop meter can be. My `VUMeter` builds on that foundation from scratch in native Rust—expanding flexibility, metering depth, and modern DSP accuracy while holding memory and CPU consumption as low as possible. No textures or images used; UI is procedurally generated raw code.
 
 It is engineered to serve two workflows equally well:
 
